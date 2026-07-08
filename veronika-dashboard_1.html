@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veronikas Deutsch-Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1B2A;
+    --ink-soft:#69697F;
+    --bg:#F6F5FB;
+    --surface:rgba(255,255,255,0.72);
+    --surface-solid:#FFFFFF;
+    --line:#E7E4F5;
+
+    --violet:#7C5CFF;
+    --violet-dark:#5A38E6;
+    --violet-soft:#EFEAFF;
+    --coral:#FF6B8B;
+    --coral-soft:#FFE7EC;
+    --coral-strong:#C43F5E;
+    --amber:#FFB648;
+    --amber-soft:#FFF3DE;
+    --amber-strong:#B5761A;
+    --mint:#26C39B;
+    --mint-soft:#DEF7EE;
+    --mint-strong:#1B8E6F;
+
+    --radius-lg:26px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow-soft:0 10px 30px rgba(90,56,230,0.08);
+    --shadow-card:0 6px 20px rgba(27,27,42,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    padding-bottom:70px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  body::before,
+  body::after{
+    content:"";
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    z-index:0;
+    opacity:0.55;
+    pointer-events:none;
+  }
+  body::before{
+    width:520px;height:520px;
+    top:-180px;right:-160px;
+    background:radial-gradient(circle,var(--violet) 0%, transparent 70%);
+  }
+  body::after{
+    width:460px;height:460px;
+    bottom:-160px;left:-160px;
+    background:radial-gradient(circle,var(--coral) 0%, transparent 70%);
+  }
+
+  h1,h2,h3{
+    font-family:'Outfit',sans-serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 20px 0;
+    position:relative;
+    z-index:1;
+  }
+
+  button{font-family:inherit;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+    gap:12px;
+    flex-wrap:wrap;
+    animation:fadeUp .6s ease both;
+  }
+  .profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .avatar{
+    width:46px;height:46px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--violet),var(--coral));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:19px;
+    box-shadow:0 6px 16px rgba(124,92,255,0.35);
+    flex-shrink:0;
+  }
+  .profile-name{font-weight:700;font-size:15px;}
+  .profile-sub{font-size:12.5px;color:var(--ink-soft);}
+  .topbar-right{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .level-chip{
+    background:var(--surface-solid);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    box-shadow:var(--shadow-card);
+  }
+  .streak{
+    display:flex;align-items:center;gap:6px;
+    background:linear-gradient(135deg,var(--amber-soft),#fff);
+    border:1px solid var(--amber);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--amber-strong);
+  }
+  .teacher-toggle{
+    width:38px;height:38px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:var(--shadow-card);
+    transition:background .2s,border-color .2s,transform .15s;
+  }
+  .teacher-toggle:active{transform:scale(.94);}
+  body.teacher-mode .teacher-toggle{background:var(--violet);border-color:var(--violet);}
+
+  .teacher-badge{
+    display:none;
+    position:fixed;
+    top:14px;left:50%;
+    transform:translateX(-50%);
+    background:var(--ink);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    padding:8px 16px;
+    border-radius:999px;
+    z-index:80;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  body.teacher-mode .teacher-badge{display:block;}
+
+  /* ---------- QUOTE STRIP ---------- */
+  .quote-strip{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:12px 16px 12px 20px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow-card);
+    animation:fadeUp .6s ease .03s both;
+  }
+  .quote-text{
+    font-family:'Outfit',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--violet-dark);
+  }
+  .quote-refresh{
+    background:var(--violet-soft);
+    border:none;
+    border-radius:10px;
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    font-size:15px;
+    flex-shrink:0;
+    transition:transform .35s;
+  }
+  .quote-refresh:hover{transform:rotate(65deg);}
+  .quote-refresh:active{transform:rotate(65deg) scale(.9);}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:linear-gradient(135deg,var(--violet) 0%, #9A6BFF 55%, var(--coral) 130%);
+    color:#fff;
+    border-radius:var(--radius-lg);
+    padding:36px 30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:26px;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:var(--shadow-soft);
+    position:relative;
+    overflow:hidden;
+    animation:fadeUp .6s ease .05s both;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 85% 20%, rgba(255,255,255,0.25), transparent 55%);
+    pointer-events:none;
+  }
+  .hero-text{position:relative;z-index:1;}
+  .hero-text h1{
+    font-size:clamp(26px,4vw,34px);
+    font-weight:700;
+  }
+  .hero-text p{
+    margin:8px 0 0;
+    opacity:0.92;
+    font-size:15px;
+    max-width:340px;
+  }
+
+  .board{
+    background:rgba(27,27,42,0.35);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:18px;
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    min-width:270px;
+    position:relative;
+    z-index:1;
+  }
+  .board .dest{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:var(--amber);
+    text-transform:uppercase;
+  }
+  .board .dest strong{display:block;color:#fff;font-size:13.5px;margin-top:3px;font-family:'Outfit',sans-serif;}
+  .flip-row{display:flex;gap:8px;}
+  .flip{
+    background:rgba(255,255,255,0.12);
+    border-radius:10px;
+    padding:7px 9px;
+    text-align:center;
+    min-width:46px;
+  }
+  .flip .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:21px;
+    font-weight:600;
+    color:#fff;
+    display:block;
+  }
+  .flip .lab{
+    font-size:9px;
+    letter-spacing:0.06em;
+    color:rgba(255,255,255,0.7);
+    text-transform:uppercase;
+  }
+
+  /* ---------- GRID ---------- */
+  main.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:18px;
+  }
+  .full{grid-column:1 / -1;}
+
+  .card{
+    background:var(--surface);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-radius:var(--radius-md);
+    padding:24px;
+    box-shadow:var(--shadow-card);
+    border:1px solid rgba(255,255,255,0.6);
+    transition:transform .25s ease, box-shadow .25s ease;
+    animation:fadeUp .5s ease both;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px rgba(90,56,230,0.12);
+  }
+  .card h2{
+    font-size:18.5px;
+    font-weight:700;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .card-head h2{margin-bottom:0;}
+  .icon-badge{
+    width:32px;height:32px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .hint{color:var(--ink-soft);font-size:13px;margin:-6px 0 14px;}
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---------- shared bar ---------- */
+  .bar-track{background:var(--line);border-radius:999px;height:10px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--violet));width:0%;transition:width 1.1s cubic-bezier(.22,1,.36,1);}
+
+  /* ---------- FOCUS ---------- */
+  .focus-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;}
+  .focus-list li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px 14px;
+    font-size:14px;
+  }
+  .focus-list li span:first-child{color:var(--ink-soft);}
+  .focus-list li span:last-child{font-weight:700;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .tag{
+    background:var(--violet-soft);
+    color:var(--violet-dark);
+    font-size:12.5px;
+    font-weight:700;
+    padding:7px 13px;
+    border-radius:999px;
+  }
+
+  /* ---------- CHECKLIST (lesson + goals) ---------- */
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+  .checklist li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:14.5px;
+    transition:background .2s, border-color .2s;
+  }
+  .checklist li.done{background:var(--mint-soft);border-color:var(--mint);}
+  .checklist li.done label,.checklist li.done .goal-label{text-decoration:line-through;color:var(--ink-soft);}
+  .checklist input[type=checkbox]{
+    width:20px;height:20px;
+    accent-color:var(--mint);
+    flex-shrink:0;
+    cursor:pointer;
+  }
+  .checklist label{flex:1;cursor:pointer;}
+  .goal-label{flex:1;outline:none;}
+  .small-note{
+    margin-top:12px;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+
+  /* ---------- LINKS ---------- */
+  .link-list{display:grid;gap:10px;grid-template-columns:1fr 1fr;}
+  .link-list a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    text-decoration:none;
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:15px 17px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:14.5px;
+    transition:transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .link-list a:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(124,92,255,0.15);
+    border-color:var(--violet);
+  }
+  .link-list a .arrow{color:var(--violet);font-weight:700;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-row{margin-bottom:16px;}
+  .skill-row:last-child{margin-bottom:0;}
+  .skill-top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:6px;}
+  .skill-top span:last-child{color:var(--violet-dark);font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  .skill-slider{
+    display:none;
+    width:100%;
+    margin-top:8px;
+    accent-color:var(--violet);
+  }
+  body.teacher-mode .skill-slider{display:block;}
+
+  /* ---------- VOCAB ---------- */
+  .vocab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+    gap:14px;
+  }
+  .vocab-card{
+    perspective:1200px;
+    height:158px;
+    cursor:pointer;
+    position:relative;
+  }
+  .vocab-inner{
+    position:relative;
+    width:100%;height:100%;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .vocab-card.flipped .vocab-inner{transform:rotateY(180deg);}
+  .vocab-face{
+    position:absolute;inset:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:#fff;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:14px;
+    text-align:center;
+    gap:6px;
+  }
+  .vocab-back{
+    transform:rotateY(180deg);
+    background:var(--coral-soft);
+    border-color:var(--coral);
+    gap:6px;
+    padding:12px;
+  }
+  .vocab-de{font-weight:700;font-size:15.5px;font-family:'Outfit',sans-serif;outline:none;}
+  .vocab-en{font-size:13.5px;color:var(--violet-dark);font-weight:700;outline:none;}
+  .vocab-example{font-size:11.5px;color:var(--ink-soft);outline:none;line-height:1.35;}
+  .vocab-hint{font-size:11px;color:var(--ink-soft);}
+  .status-dot{
+    position:absolute;top:9px;right:9px;
+    width:10px;height:10px;border-radius:50%;
+    background:#D8D6E8;
+    z-index:2;
+  }
+  .status-dot.known{background:var(--mint);}
+  .status-dot.practice{background:var(--amber);}
+  .vocab-actions{display:flex;gap:6px;margin-top:4px;}
+  .vocab-btn{
+    border:none;border-radius:999px;
+    font-size:10.5px;font-weight:700;
+    padding:6px 9px;
+    cursor:pointer;
+  }
+  .vocab-btn.known{background:var(--mint);color:#fff;}
+  .vocab-btn.practice{background:var(--amber);color:#fff;}
+  .vocab-card .remove-btn{position:absolute;top:9px;left:9px;z-index:2;}
+
+  /* ---------- SPEAKING ---------- */
+  .speak-card-body{display:flex;flex-direction:column;gap:16px;align-items:flex-start;}
+  .speak-question-box{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px;
+    font-family:'Outfit',sans-serif;
+    font-size:17.5px;
+    font-weight:600;
+    width:100%;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+  }
+  .roll-btn{
+    background:linear-gradient(135deg,var(--violet),var(--coral));
+    color:#fff;border:none;border-radius:14px;
+    padding:14px 22px;
+    font-family:'Outfit',sans-serif;font-weight:700;font-size:14.5px;
+    cursor:pointer;
+    display:flex;align-items:center;gap:8px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .roll-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,92,255,.3);}
+  .roll-btn:active{transform:translateY(0) scale(.98);}
+  .speak-foot{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;flex-wrap:wrap;}
+  .qedit-btn{
+    display:none;
+    font-size:12.5px;font-weight:700;
+    color:var(--violet-dark);
+    background:var(--violet-soft);
+    border:none;border-radius:999px;
+    padding:8px 14px;cursor:pointer;
+  }
+  body.teacher-mode .qedit-btn{display:inline-flex;}
+  .qedit-textarea{
+    display:none;
+    width:100%;
+    min-height:180px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    line-height:1.6;
+  }
+  .qedit-textarea.open{display:block;}
+
+  /* ---------- TEACHER NOTES ---------- */
+  .notes-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr;}
+  .note-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;}
+  .note-box .note-label{
+    font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--violet-dark);margin-bottom:6px;display:block;
+  }
+  .note-box [contenteditable]{
+    font-size:13.5px;outline:none;min-height:44px;color:var(--ink);
+  }
+
+  /* ---------- HOMEWORK ---------- */
+  .hw-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .task-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:16px;display:flex;flex-direction:column;gap:10px;
+    position:relative;
+  }
+  .task-card.done{opacity:.72;}
+  .task-head{display:flex;align-items:flex-start;gap:10px;}
+  .task-checkbox{width:20px;height:20px;accent-color:var(--mint);margin-top:2px;flex-shrink:0;cursor:pointer;}
+  .task-title{font-weight:700;font-size:15px;flex:1;outline:none;}
+  .task-card.done .task-title{text-decoration:line-through;color:var(--ink-soft);}
+  .priority-badge{
+    font-size:11px;font-weight:700;padding:5px 5px;border-radius:8px;
+    border:none;cursor:pointer;
+  }
+  .priority-hoch{background:var(--coral-soft);color:var(--coral-strong);}
+  .priority-mittel{background:var(--amber-soft);color:var(--amber-strong);}
+  .priority-niedrig{background:var(--mint-soft);color:var(--mint-strong);}
+  .task-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--ink-soft);align-items:center;}
+  .task-meta input[type=date]{
+    border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+    font-family:'Inter',sans-serif;font-size:12px;background:var(--bg);
+  }
+  .task-comment{background:var(--violet-soft);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--violet-dark);outline:none;}
+  .task-notes{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;min-height:34px;outline:none;}
+  .task-notes:focus,.task-comment:focus{border-color:var(--violet);}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative;padding-left:26px;}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .timeline-item{position:relative;margin-bottom:16px;}
+  .timeline-item:last-child{margin-bottom:0;}
+  .timeline-dot{
+    position:absolute;left:-26px;top:4px;
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(135deg,var(--violet),var(--coral));
+    border:3px solid #fff;
+    box-shadow:0 0 0 2px var(--line);
+  }
+  .timeline-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;}
+  .timeline-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .timeline-date{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--violet-dark);font-weight:600;border:none;background:transparent;}
+  .timeline-topic{font-weight:700;font-size:15px;margin:6px 0 8px;outline:none;}
+  .timeline-field-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:700;margin-top:8px;margin-bottom:3px;}
+  .timeline-notes,.timeline-hw{font-size:13px;color:var(--ink);outline:none;}
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap-groups{display:grid;gap:22px;grid-template-columns:1fr 1fr;}
+  .roadmap-group h3{
+    font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;
+    letter-spacing:.07em;margin-bottom:8px;font-weight:700;
+  }
+  .roadmap-step{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;}
+  .roadmap-check{
+    width:22px;height:22px;border-radius:50%;border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-size:11px;color:#fff;cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .roadmap-step.done .roadmap-check{background:var(--mint);border-color:var(--mint);}
+  .roadmap-label{flex:1;outline:none;}
+  .roadmap-step.done .roadmap-label{color:var(--ink-soft);text-decoration:line-through;}
+
+  /* ---------- add / remove controls ---------- */
+  .add-btn{
+    display:none;align-items:center;justify-content:center;gap:6px;
+    border:1.5px dashed var(--line);border-radius:14px;
+    padding:12px;font-size:13.5px;font-weight:700;color:var(--ink-soft);
+    background:transparent;cursor:pointer;width:100%;
+    transition:border-color .2s,color .2s;
+    margin-top:12px;
+  }
+  .add-btn:hover{border-color:var(--violet);color:var(--violet-dark);}
+  body.teacher-mode .add-btn{display:flex;}
+
+  .remove-btn{
+    display:none;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;border:none;
+    background:var(--coral-soft);color:var(--coral-strong);
+    font-size:13px;cursor:pointer;flex-shrink:0;
+    line-height:1;
+  }
+  body.teacher-mode .remove-btn{display:flex;}
+
+  [contenteditable]:empty:before{content:attr(data-placeholder);color:var(--ink-soft);pointer-events:none;}
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;bottom:24px;left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;
+    font-size:13px;font-weight:600;
+    padding:10px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s, transform .3s;
+    z-index:90;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- BOTTOM NAV ---------- */
+  .bottom-nav{display:none;}
+
+  footer{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:36px;
+    position:relative;
+    z-index:1;
+  }
+
+  @media (max-width:720px){
+    main.grid{grid-template-columns:1fr;}
+    header.hero{flex-direction:column;align-items:flex-start;}
+    .board{width:100%;}
+    .link-list{grid-template-columns:1fr;}
+    .notes-grid{grid-template-columns:1fr;}
+    .roadmap-groups{grid-template-columns:1fr;}
+
+    body{padding-bottom:90px;}
+    .bottom-nav{
+      display:flex;
+      position:fixed;left:0;right:0;bottom:0;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-top:1px solid var(--line);
+      padding:10px 14px calc(8px + env(safe-area-inset-bottom));
+      justify-content:space-around;
+      z-index:70;
+    }
+    .bottom-nav a{
+      display:flex;flex-direction:column;align-items:center;gap:3px;
+      text-decoration:none;color:var(--ink-soft);font-size:10.5px;font-weight:700;
+      transition:color .2s, transform .15s;
+    }
+    .bottom-nav a:active{transform:scale(.92);}
+    .bottom-nav a:hover{color:var(--violet);}
+    .bottom-nav .nav-icon{font-size:19px;}
+    .toast{bottom:96px;}
+  }
+
+  :focus-visible{outline:2px solid var(--violet);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="top">
+
+  <div class="topbar">
+    <div class="profile">
+      <div class="avatar" id="avatar-initial">V</div>
+      <div>
+        <div class="profile-name" id="profile-name">Veronika</div>
+        <div class="profile-sub">Privater Deutschkurs</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="level-chip" id="level-chip">🇩🇪 A2 · Woche 12</div>
+      <div class="streak" id="streak-chip">🔥 5 Tage Streak</div>
+      <button class="teacher-toggle" data-action="toggle-teacher" title="Lehrer-Modus">⚙️</button>
+    </div>
+  </div>
+
+  <div class="teacher-badge">👩‍🏫 Lehrer-Modus aktiv — Änderungen werden gespeichert</div>
+
+  <div class="quote-strip">
+    <span class="quote-text" id="quote-text">Du wirst mit jeder Lektion besser.</span>
+    <button class="quote-refresh" data-action="refresh-quote" title="Neuer Spruch">🔄</button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Hi Veronika 👋</h1>
+      <p>Bereit für Deutsch heute? Ein kleiner Schritt näher an der Prüfung.</p>
+    </div>
+    <div class="board">
+      <div class="dest">Ziel<strong>Prüfung · 1. Sept.</strong></div>
+      <div class="flip-row" id="countdown">
+        <div class="flip"><span class="num" id="cd-days">--</span><span class="lab">Tage</span></div>
+        <div class="flip"><span class="num" id="cd-hours">--</span><span class="lab">Std</span></div>
+        <div class="flip"><span class="num" id="cd-min">--</span><span class="lab">Min</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- CURRENT FOCUS -->
+    <section class="card">
+      <h2><span class="icon-badge" style="background:var(--violet-soft);">🎯</span>Aktueller Fokus</h2>
+      <ul class="focus-list">
+        <li><span>Niveau</span><span>A2</span></li>
+        <li><span>Buch</span><span>Schritte Plus Neu A2</span></li>
+        <li><span>Ziel</span><span>Prüfungsvorbereitung</span></li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Perfekt</span>
+        <span class="tag">Tagesablauf</span>
+        <span class="tag">Sprechen</span>
+      </div>
+    </section>
+
+    <!-- TODAY'S LESSON -->
+    <section class="card">
+      <h2><span class="icon-badge" style="background:var(--mint-soft);">📘</span>Heutige Lektion</h2>
+      <ul class="checklist" id="lesson-list"></ul>
+      <div class="small-note" id="lesson-progress-note"></div>
+    </section>
+
+    <!-- WEEKLY GOALS -->
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="icon-badge" style="background:var(--amber-soft);">🏁</span>Wochenziele</h2>
+      </div>
+      <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" id="goals-bar"></div></div>
+      <ul class="checklist" id="goals-list"></ul>
+      <button class="add-btn" data-action="add-goal">+ Ziel hinzufügen</button>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="card" id="skills-section">
+      <h2><span class="icon-badge" style="background:var(--coral-soft);">📊</span>Skills Progress</h2>
+      <div id="skills-list"></div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="card full">
+      <h2><span class="icon-badge" style="background:var(--amber-soft);">🔗</span>Nützliche Links</h2>
+      <div class="link-list">
+        <a href="https://legacy.hueber.de/exercises/530-25137/?rootPath=/exercises/530-25137/" target="_blank" rel="noopener">Hueber-Übungen <span class="arrow">→</span></a>
+        <a href="https://www.aufgaben.schubert-verlag.de/" target="_blank" rel="noopener">Schubert Verlag <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <!-- VOCAB -->
+    <section class="card full" id="vocab-section">
+      <h2><span class="icon-badge" style="background:var(--coral-soft);">🧠</span>Vokabeltrainer</h2>
+      <p class="hint">Tippe auf eine Karte: Deutsch → Englisch → Beispielsatz. Dann markiere, ob du das Wort schon kannst.</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+      <button class="add-btn" data-action="add-vocab">+ Wort hinzufügen</button>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="card full">
+      <h2><span class="icon-badge" style="background:var(--coral-soft);">🗣️</span>Sprech-Challenge</h2>
+      <div class="speak-card-body">
+        <div class="speak-question-box" id="speak-question">Klicke auf „Neue Sprechfrage“, um zu starten.</div>
+        <div class="speak-foot">
+          <button class="roll-btn" data-action="roll-question">🎲 Neue Sprechfrage</button>
+          <button class="qedit-btn" data-action="toggle-qedit">Fragen bearbeiten</button>
+        </div>
+        <textarea class="qedit-textarea" id="qedit-textarea" data-action-blur="save-qedit"></textarea>
+      </div>
+    </section>
+
+    <!-- TEACHER NOTES -->
+    <section class="card full">
+      <h2><span class="icon-badge" style="background:var(--violet-soft);">📝</span>Notizen von heute</h2>
+      <div class="notes-grid">
+        <div class="note-box">
+          <span class="note-label">Was wir gelernt haben</span>
+          <div contenteditable="true" data-list="teacherNotes" data-field="learned" data-placeholder="Was habt ihr heute gelernt?"></div>
+        </div>
+        <div class="note-box">
+          <span class="note-label">Typische Fehler</span>
+          <div contenteditable="true" data-list="teacherNotes" data-field="mistakes" data-placeholder="Welche Fehler kamen häufig vor?"></div>
+        </div>
+        <div class="note-box">
+          <span class="note-label">Was verbessert werden soll</span>
+          <div contenteditable="true" data-list="teacherNotes" data-field="improve" data-placeholder="Woran solltet ihr als Nächstes arbeiten?"></div>
+        </div>
+        <div class="note-box">
+          <span class="note-label">Fokus nächste Lektion</span>
+          <div contenteditable="true" data-list="teacherNotes" data-field="nextFocus" data-placeholder="Was steht als Nächstes an?"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOMEWORK -->
+    <section class="card full" id="homework-section">
+      <h2><span class="icon-badge" style="background:var(--violet-soft);">✏️</span>Hausaufgaben</h2>
+      <div class="hw-grid" id="hw-grid"></div>
+      <button class="add-btn" data-action="add-homework">+ Aufgabe hinzufügen</button>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="card full">
+      <h2><span class="icon-badge" style="background:var(--mint-soft);">🗺️</span>Prüfungs-Roadmap</h2>
+      <div class="roadmap-groups">
+        <div class="roadmap-group">
+          <h3>Themen</h3>
+          <div id="roadmap-themen"></div>
+          <button class="add-btn" data-action="add-roadmap-step" data-group="themen">+ Thema hinzufügen</button>
+        </div>
+        <div class="roadmap-group">
+          <h3>Fertigkeiten</h3>
+          <div id="roadmap-fertigkeiten"></div>
+          <button class="add-btn" data-action="add-roadmap-step" data-group="fertigkeiten">+ Fertigkeit hinzufügen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON HISTORY -->
+    <section class="card full">
+      <h2><span class="icon-badge" style="background:var(--amber-soft);">🕘</span>Lektionsverlauf</h2>
+      <div class="timeline" id="timeline"></div>
+      <button class="add-btn" data-action="add-lesson">+ Lektion hinzufügen</button>
+    </section>
+
+  </main>
+
+  <footer>Dein persönliches Deutsch-Dashboard · viel Erfolg, Veronika! 🍀</footer>
+</div>
+
+<nav class="bottom-nav">
+  <a href="#top"><span class="nav-icon">🏠</span>Start</a>
+  <a href="#vocab-section"><span class="nav-icon">🧠</span>Vokabeln</a>
+  <a href="#homework-section"><span class="nav-icon">✏️</span>Aufgaben</a>
+  <a href="#skills-section"><span class="nav-icon">📊</span>Fortschritt</a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     DATA / ARCHITECTURE
+     Everything lives under one root object, keyed by student.
+     Today only "veronika" exists, but every function below
+     reads/writes through getStudent() so adding more students
+     later just means adding another key + a switcher UI.
+  ========================================================= */
+
+  var STORAGE_KEY = "deutschDashboard_v1";
+  var CURRENT_STUDENT_ID = "veronika";
+
+  var MOTIVATION = [
+    "Du wirst mit jeder Lektion besser.",
+    "Kleine Schritte, jede Woche.",
+    "Deutsch wird für dich immer leichter.",
+    "Du hast schon einen weiten Weg zurückgelegt.",
+    "Heute ein bisschen, morgen ein bisschen mehr.",
+    "Dein Fleiß zahlt sich aus.",
+    "Jede Übung bringt dich näher ans Ziel.",
+    "Du bist auf einem guten Weg.",
+    "Konsequenz schlägt Talent.",
+    "Deine Prüfung wartet – du bist bereit dafür.",
+    "Fehler sind der schnellste Weg zum Lernen.",
+    "Du sprichst heute besser Deutsch als gestern.",
+    "Bleib dran, es lohnt sich.",
+    "Dein Deutsch klingt jede Woche natürlicher.",
+    "Ein Wort mehr heute, ein Ziel näher morgen.",
+    "Du schaffst das – Schritt für Schritt.",
+    "Übung macht den Meister, und du übst.",
+    "Dein Durchhaltevermögen ist beeindruckend.",
+    "Noch ein paar Wochen, dann bist du bereit.",
+    "Du investierst in dich selbst – das zahlt sich aus."
+  ];
+
+  var SPEAKING_QUESTIONS_DEFAULT = [
+    "Was hast du gestern gemacht?",
+    "Beschreibe deinen besten Freund / deine beste Freundin.",
+    "Erzähl mir von deiner Schule.",
+    "Was isst du normalerweise zum Frühstück?",
+    "Was sind deine Pläne für nächstes Wochenende?",
+    "Wie sieht ein typischer Tag bei dir aus?",
+    "Was machst du gern in deiner Freizeit?",
+    "Erzähl von deiner Familie.",
+    "Wo bist du geboren?",
+    "Was hast du letztes Wochenende gemacht?",
+    "Was ist dein Lieblingsessen?",
+    "Wie kommst du zur Schule?",
+    "Was machst du, wenn du gestresst bist?",
+    "Erzähl von deinem letzten Urlaub.",
+    "Was für Musik hörst du gern?",
+    "Wie oft treibst du Sport?",
+    "Was hast du heute Morgen gemacht?",
+    "Beschreibe dein Zimmer.",
+    "Was machst du normalerweise am Sonntag?",
+    "Welche Sprachen sprichst du?",
+    "Was war dein schönstes Erlebnis dieses Jahr?",
+    "Wie viele Personen sind in deiner Familie?",
+    "Was möchtest du nach der Schule machen?",
+    "Erzähl von deinem besten Tag in diesem Monat.",
+    "Wie ist das Wetter heute?",
+    "Was machst du, um Deutsch zu üben?",
+    "Was war dein letztes Geschenk?",
+    "Beschreibe deine Wohnung oder dein Haus.",
+    "Was isst du zum Mittagessen?",
+    "Wie viele Stunden schläfst du normalerweise?",
+    "Was hast du letzte Woche gelernt?",
+    "Was machst du am liebsten mit deinen Freunden?",
+    "Erzähl von deinem Lieblingsfilm.",
+    "Was machst du, wenn du frei hast?",
+    "Wie feierst du deinen Geburtstag?",
+    "Was war das letzte Buch, das du gelesen hast?",
+    "Beschreibe deine Nachbarschaft.",
+    "Was machst du normalerweise nach der Schule?",
+    "Was würdest du gern einmal lernen?",
+    "Wie war dein erster Schultag?"
+  ];
+
+  function uid(prefix){
+    return prefix + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  }
+
+  function defaultState(){
+    return {
+      currentStudentId: CURRENT_STUDENT_ID,
+      students: {
+        veronika: {
+          profile: { name: "Veronika", level: "A2", week: 12, streak: 5, avatarInitial: "V" },
+
+          todayChecklist: [
+            { id: "t1", label: "Warm-up-Gespräch", done: false },
+            { id: "t2", label: "Grammatik-Wiederholung", done: false },
+            { id: "t3", label: "Hueber-Übung", done: false },
+            { id: "t4", label: "Sprech-Challenge", done: false },
+            { id: "t5", label: "Hausaufgabe", done: false }
+          ],
+
+          weeklyGoals: [
+            { id: "g1", label: "20 neue Wörter lernen", done: true },
+            { id: "g2", label: "Perfekt üben", done: true },
+            { id: "g3", label: "Hueber Lektion 6 abschließen", done: false },
+            { id: "g4", label: "Sprechpraxis", done: false }
+          ],
+
+          skills: {
+            grammar: 80,
+            speaking: 60,
+            listening: 50,
+            writing: 70,
+            vocabulary: 80
+          },
+
+          vocabulary: [
+            { id: "v1", de: "aufstehen", en: "to get up", example: "Ich stehe jeden Tag um 7 Uhr auf.", status: "new" },
+            { id: "v2", de: "sich duschen", en: "to shower", example: "Ich dusche mich jeden Morgen.", status: "new" },
+            { id: "v3", de: "frühstücken", en: "to have breakfast", example: "Wir frühstücken zusammen um acht Uhr.", status: "new" },
+            { id: "v4", de: "der Termin", en: "the appointment", example: "Ich habe morgen einen Termin beim Arzt.", status: "new" },
+            { id: "v5", de: "die Verspätung", en: "the delay", example: "Der Bus hatte heute zehn Minuten Verspätung.", status: "new" },
+            { id: "v6", de: "das Gespräch", en: "the conversation", example: "Wir hatten ein langes Gespräch über die Schule.", status: "new" },
+            { id: "v7", de: "gestern", en: "yesterday", example: "Gestern habe ich meine Hausaufgaben gemacht.", status: "new" },
+            { id: "v8", de: "letzte Woche", en: "last week", example: "Letzte Woche war ich krank.", status: "new" },
+            { id: "v9", de: "sich treffen", en: "to meet up", example: "Wir treffen uns am Samstag im Park.", status: "new" },
+            { id: "v10", de: "erledigen", en: "to take care of / finish", example: "Ich muss noch die Hausaufgaben erledigen.", status: "new" }
+          ],
+
+          speakingQuestions: SPEAKING_QUESTIONS_DEFAULT.slice(),
+
+          homework: [
+            { id: "hw1", title: "Hueber-Übungen", priority: "hoch", dueDate: "2026-07-10", teacherComment: "Konzentriere dich auf Übung 4.", studentNotes: "", done: false },
+            { id: "hw2", title: "10 neue Wörter lernen", priority: "mittel", dueDate: "2026-07-11", teacherComment: "Nutze den Vokabeltrainer oben.", studentNotes: "", done: false },
+            { id: "hw3", title: "5 Sätze im Perfekt schreiben", priority: "hoch", dueDate: "2026-07-12", teacherComment: "Bitte über gestern schreiben.", studentNotes: "", done: false }
+          ],
+
+          lessonHistory: [
+            { id: "l4", date: "2026-07-03", topic: "Sprechen: Der Tagesablauf", notes: "Gut gesprochen, mehr Zeitangaben üben.", homework: "5 Sätze über den Tagesablauf schreiben" },
+            { id: "l3", date: "2026-06-26", topic: "Perfekt – unregelmäßige Verben", notes: "Formen von 'sein' und 'haben' gefestigt.", homework: "Hueber Lektion 5, Übung 2–4" },
+            { id: "l2", date: "2026-06-19", topic: "Perfekt – regelmäßige Verben", notes: "Grundstruktur sitzt, Wortstellung noch üben.", homework: "10 Sätze im Perfekt schreiben" },
+            { id: "l1", date: "2026-06-12", topic: "Alltag & Wortschatz", notes: "Guter Einstieg, viele neue Wörter gelernt.", homework: "Vokabelliste wiederholen" }
+          ],
+
+          roadmap: {
+            themen: [
+              { id: "r1", label: "Begrüßung", done: true },
+              { id: "r2", label: "Familie", done: true },
+              { id: "r3", label: "Einkaufen", done: true },
+              { id: "r4", label: "Restaurant", done: false },
+              { id: "r5", label: "Reisen", done: false },
+              { id: "r6", label: "Gesundheit", done: false },
+              { id: "r7", label: "Wohnen", done: false }
+            ],
+            fertigkeiten: [
+              { id: "r8", label: "Grammatik", done: false },
+              { id: "r9", label: "Hören", done: false },
+              { id: "r10", label: "Schreiben", done: false },
+              { id: "r11", label: "Sprechen", done: false }
+            ]
+          },
+
+          teacherNotes: {
+            learned: "Perfekt mit haben und sein, Wortschatz zum Tagesablauf.",
+            mistakes: "Verwechslung von haben/sein als Hilfsverb, falsche Wortstellung im Nebensatz.",
+            improve: "Regelmäßig sprechen üben, mehr Vokabeln zum Alltag lernen.",
+            nextFocus: "Perfekt mit trennbaren Verben, Vorbereitung auf den mündlichen Teil."
+          }
+        }
+      }
+    };
+  }
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return defaultState();
+      var parsed = JSON.parse(raw);
+      if(!parsed || !parsed.students || !parsed.students[parsed.currentStudentId]) return defaultState();
+      return parsed;
+    }catch(e){
+      console.warn("Konnte gespeicherte Daten nicht laden, verwende Standardwerte.", e);
+      return defaultState();
+    }
+  }
+
+  var state = loadState();
+
+  function getStudent(){
+    return state.students[state.currentStudentId];
+  }
+
+  function saveState(feedback){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if(feedback) toast("Gespeichert ✓");
+    }catch(e){
+      console.warn("Konnte Daten nicht speichern.", e);
+    }
+  }
+
+  function findById(list, id){
+    for(var i=0;i<list.length;i++){ if(list[i].id === id) return list[i]; }
+    return null;
+  }
+  function removeById(list, id){
+    var idx = -1;
+    for(var i=0;i<list.length;i++){ if(list[i].id === id){ idx = i; break; } }
+    if(idx > -1) list.splice(idx,1);
+  }
+
+  /* =========================================================
+     TOAST
+  ========================================================= */
+  var toastTimer;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1600);
+  }
+
+  /* =========================================================
+     ESCAPING HELPER (for text inserted into HTML strings)
+  ========================================================= */
+  function esc(str){
+    return String(str == null ? "" : str)
+      .replace(/&/g,"&amp;")
+      .replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;");
+  }
+
+  /* =========================================================
+     RENDER: header / quote
+  ========================================================= */
+  function renderProfile(){
+    var s = getStudent();
+    document.getElementById("avatar-initial").textContent = s.profile.avatarInitial;
+    document.getElementById("profile-name").textContent = s.profile.name;
+    document.getElementById("level-chip").textContent = "🇩🇪 " + s.profile.level + " · Woche " + s.profile.week;
+    document.getElementById("streak-chip").textContent = "🔥 " + s.profile.streak + " Tage Streak";
+  }
+
+  function renderQuote(){
+    var q = MOTIVATION[Math.floor(Math.random() * MOTIVATION.length)];
+    document.getElementById("quote-text").textContent = q;
+  }
+
+  /* =========================================================
+     RENDER: countdown
+  ========================================================= */
+  function getTargetDate(){
+    var now = new Date();
+    var target = new Date(now.getFullYear(), 8, 1);
+    if(target < now){ target = new Date(now.getFullYear()+1, 8, 1); }
+    return target;
+  }
+  function updateCountdown(){
+    var now = new Date();
+    var diff = getTargetDate() - now;
+    if(diff < 0) diff = 0;
+    var days = Math.floor(diff / (1000*60*60*24));
+    var hours = Math.floor((diff / (1000*60*60)) % 24);
+    var mins = Math.floor((diff / (1000*60)) % 60);
+    document.getElementById("cd-days").textContent = String(days).padStart(2,"0");
+    document.getElementById("cd-hours").textContent = String(hours).padStart(2,"0");
+    document.getElementById("cd-min").textContent = String(mins).padStart(2,"0");
+  }
+
+  /* =========================================================
+     RENDER: today's lesson checklist
+  ========================================================= */
+  function renderLessonChecklist(){
+    var s = getStudent();
+    var list = s.todayChecklist;
+    var html = list.map(function(item){
+      return '<li class="' + (item.done ? "done" : "") + '">' +
+        '<input type="checkbox" data-action="toggle-today" data-id="' + item.id + '" id="today-' + item.id + '" ' + (item.done ? "checked" : "") + '>' +
+        '<label for="today-' + item.id + '">' + esc(item.label) + "</label>" +
+        "</li>";
+    }).join("");
+    document.getElementById("lesson-list").innerHTML = html;
+    var done = list.filter(function(i){ return i.done; }).length;
+    document.getElementById("lesson-progress-note").textContent = done + " von " + list.length + " erledigt";
+  }
+
+  /* =========================================================
+     RENDER: weekly goals
+  ========================================================= */
+  function renderGoals(){
+    var s = getStudent();
+    var list = s.weeklyGoals;
+    var html = list.map(function(item){
+      return '<li class="' + (item.done ? "done" : "") + '">' +
+        '<input type="checkbox" data-action="toggle-goal" data-id="' + item.id + '" id="goal-' + item.id + '" ' + (item.done ? "checked" : "") + '>' +
+        '<span class="goal-label" contenteditable="true" data-list="weeklyGoals" data-id="' + item.id + '" data-field="label" data-placeholder="Neues Ziel">' + esc(item.label) + "</span>" +
+        '<button class="remove-btn" data-action="remove-item" data-list="weeklyGoals" data-id="' + item.id + '">×</button>' +
+        "</li>";
+    }).join("");
+    document.getElementById("goals-list").innerHTML = html;
+    var done = list.length ? list.filter(function(i){ return i.done; }).length : 0;
+    var pct = list.length ? Math.round((done/list.length)*100) : 0;
+    document.getElementById("goals-bar").style.width = pct + "%";
+  }
+
+  /* =========================================================
+     RENDER: skills
+  ========================================================= */
+  var SKILL_LABELS = { grammar: "Grammatik", speaking: "Sprechen", listening: "Hören", writing: "Schreiben", vocabulary: "Wortschatz" };
+  function renderSkills(){
+    var s = getStudent();
+    var html = "";
+    Object.keys(s.skills).forEach(function(key){
+      var val = s.skills[key];
+      html += '<div class="skill-row">' +
+        '<div class="skill-top"><span>' + SKILL_LABELS[key] + '</span><span>' + val + '%</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" data-skill-bar="' + key + '" style="width:0%"></div></div>' +
+        '<input type="range" class="skill-slider" min="0" max="100" value="' + val + '" data-action="skill-slider" data-id="' + key + '">' +
+        "</div>";
+    });
+    document.getElementById("skills-list").innerHTML = html;
+    requestAnimationFrame(function(){
+      Object.keys(s.skills).forEach(function(key){
+        var bar = document.querySelector('[data-skill-bar="' + key + '"]');
+        if(bar) bar.style.width = s.skills[key] + "%";
+      });
+    });
+  }
+
+  /* =========================================================
+     RENDER: vocabulary
+  ========================================================= */
+  function renderVocab(){
+    var s = getStudent();
+    var html = s.vocabulary.map(function(w){
+      return '<div class="vocab-card" data-id="' + w.id + '">' +
+        '<span class="status-dot ' + (w.status === "known" ? "known" : (w.status === "practice" ? "practice" : "")) + '"></span>' +
+        '<button class="remove-btn" data-action="remove-item" data-list="vocabulary" data-id="' + w.id + '">×</button>' +
+        '<div class="vocab-inner" data-action="flip-vocab">' +
+          '<div class="vocab-face vocab-front">' +
+            '<div class="vocab-de" contenteditable="true" data-list="vocabulary" data-id="' + w.id + '" data-field="de" data-placeholder="Deutsches Wort">' + esc(w.de) + '</div>' +
+            '<span class="vocab-hint">Tippen zum Übersetzen</span>' +
+          '</div>' +
+          '<div class="vocab-face vocab-back">' +
+            '<div class="vocab-en" contenteditable="true" data-list="vocabulary" data-id="' + w.id + '" data-field="en" data-placeholder="Englische Übersetzung">' + esc(w.en) + '</div>' +
+            '<div class="vocab-example" contenteditable="true" data-list="vocabulary" data-id="' + w.id + '" data-field="example" data-placeholder="Beispielsatz">' + esc(w.example) + '</div>' +
+            '<div class="vocab-actions">' +
+              '<button class="vocab-btn known" data-action="mark-known" data-id="' + w.id + '">✓ Kenn ich</button>' +
+              '<button class="vocab-btn practice" data-action="mark-practice" data-id="' + w.id + '">↻ Nochmal</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("vocab-grid").innerHTML = html;
+  }
+
+  /* =========================================================
+     RENDER: speaking challenge
+  ========================================================= */
+  function rollQuestion(){
+    var s = getStudent();
+    var q = s.speakingQuestions;
+    if(!q.length){ document.getElementById("speak-question").textContent = "Noch keine Fragen vorhanden."; return; }
+    var box = document.getElementById("speak-question");
+    var next;
+    if(q.length === 1){ next = q[0]; }
+    else{
+      do{ next = q[Math.floor(Math.random()*q.length)]; } while(next === box.dataset.current);
+    }
+    box.dataset.current = next;
+    box.textContent = next;
+  }
+  function renderQuestionEditor(){
+    var s = getStudent();
+    document.getElementById("qedit-textarea").value = s.speakingQuestions.join("\n");
+  }
+
+  /* =========================================================
+     RENDER: homework
+  ========================================================= */
+  var PRIORITY_LABELS = { hoch: "Hoch", mittel: "Mittel", niedrig: "Niedrig" };
+  function renderHomework(){
+    var s = getStudent();
+    var html = s.homework.map(function(t){
+      return '<div class="task-card ' + (t.done ? "done" : "") + '" data-id="' + t.id + '">' +
+        '<div class="task-head">' +
+          '<input type="checkbox" class="task-checkbox" data-action="toggle-homework" data-id="' + t.id + '" ' + (t.done ? "checked" : "") + '>' +
+          '<div class="task-title" contenteditable="true" data-list="homework" data-id="' + t.id + '" data-field="title" data-placeholder="Aufgabentitel">' + esc(t.title) + '</div>' +
+          '<button class="remove-btn" data-action="remove-item" data-list="homework" data-id="' + t.id + '">×</button>' +
+        '</div>' +
+        '<div class="task-meta">' +
+          '<select class="priority-badge priority-' + t.priority + '" data-action="set-priority" data-id="' + t.id + '">' +
+            '<option value="hoch" ' + (t.priority === "hoch" ? "selected" : "") + '>Hoch</option>' +
+            '<option value="mittel" ' + (t.priority === "mittel" ? "selected" : "") + '>Mittel</option>' +
+            '<option value="niedrig" ' + (t.priority === "niedrig" ? "selected" : "") + '>Niedrig</option>' +
+          '</select>' +
+          '<input type="date" data-action="set-due" data-id="' + t.id + '" value="' + esc(t.dueDate) + '">' +
+        '</div>' +
+        '<div class="task-comment" contenteditable="true" data-list="homework" data-id="' + t.id + '" data-field="teacherComment" data-placeholder="Kommentar der Lehrerin...">' + esc(t.teacherComment) + '</div>' +
+        '<div class="task-notes" contenteditable="true" data-list="homework" data-id="' + t.id + '" data-field="studentNotes" data-placeholder="Deine Notizen...">' + esc(t.studentNotes) + '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("hw-grid").innerHTML = html;
+  }
+
+  /* =========================================================
+     RENDER: roadmap
+  ========================================================= */
+  function renderRoadmapGroup(group, containerId){
+    var s = getStudent();
+    var list = s.roadmap[group];
+    var html = list.map(function(step){
+      return '<div class="roadmap-step ' + (step.done ? "done" : "") + '" data-id="' + step.id + '">' +
+        '<span class="roadmap-check" data-action="toggle-roadmap" data-group="' + group + '" data-id="' + step.id + '">' + (step.done ? "✓" : "") + '</span>' +
+        '<span class="roadmap-label" contenteditable="true" data-list="roadmap" data-group="' + group + '" data-id="' + step.id + '" data-field="label" data-placeholder="Neuer Schritt">' + esc(step.label) + '</span>' +
+        '<button class="remove-btn" data-action="remove-roadmap" data-group="' + group + '" data-id="' + step.id + '">×</button>' +
+      '</div>';
+    }).join("");
+    document.getElementById(containerId).innerHTML = html;
+  }
+  function renderRoadmap(){
+    renderRoadmapGroup("themen", "roadmap-themen");
+    renderRoadmapGroup("fertigkeiten", "roadmap-fertigkeiten");
+  }
+
+  /* =========================================================
+     RENDER: lesson history (timeline)
+  ========================================================= */
+  function renderTimeline(){
+    var s = getStudent();
+    var items = s.lessonHistory.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+    var html = items.map(function(l){
+      return '<div class="timeline-item" data-id="' + l.id + '">' +
+        '<span class="timeline-dot"></span>' +
+        '<div class="timeline-card">' +
+          '<button class="remove-btn" style="position:absolute;top:12px;right:12px;" data-action="remove-item" data-list="lessonHistory" data-id="' + l.id + '">×</button>' +
+          '<div class="timeline-top">' +
+            '<input type="date" class="timeline-date" data-action="set-lesson-date" data-id="' + l.id + '" value="' + esc(l.date) + '">' +
+          '</div>' +
+          '<div class="timeline-topic" contenteditable="true" data-list="lessonHistory" data-id="' + l.id + '" data-field="topic" data-placeholder="Thema">' + esc(l.topic) + '</div>' +
+          '<div class="timeline-field-label">Notizen</div>' +
+          '<div class="timeline-notes" contenteditable="true" data-list="lessonHistory" data-id="' + l.id + '" data-field="notes" data-placeholder="Notizen zur Lektion...">' + esc(l.notes) + '</div>' +
+          '<div class="timeline-field-label">Hausaufgabe</div>' +
+          '<div class="timeline-hw" contenteditable="true" data-list="lessonHistory" data-id="' + l.id + '" data-field="homework" data-placeholder="Hausaufgabe...">' + esc(l.homework) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("timeline").innerHTML = html || '<p class="hint">Noch keine Lektionen gespeichert.</p>';
+  }
+
+  /* =========================================================
+     RENDER: teacher notes (fill contenteditable content once)
+  ========================================================= */
+  function renderTeacherNotes(){
+    var s = getStudent();
+    var boxes = document.querySelectorAll('[data-list="teacherNotes"]');
+    boxes.forEach(function(box){
+      var field = box.getAttribute("data-field");
+      box.textContent = s.teacherNotes[field] || "";
+    });
+  }
+
+  /* =========================================================
+     RENDER ALL
+  ========================================================= */
+  function renderAll(){
+    renderProfile();
+    renderLessonChecklist();
+    renderGoals();
+    renderSkills();
+    renderVocab();
+    renderQuestionEditor();
+    renderHomework();
+    renderRoadmap();
+    renderTimeline();
+    renderTeacherNotes();
+  }
+
+  /* =========================================================
+     EVENT DELEGATION — click
+  ========================================================= */
+  document.addEventListener("click", function(e){
+    var actionEl = e.target.closest("[data-action]");
+    if(!actionEl) return;
+    var action = actionEl.getAttribute("data-action");
+    var s = getStudent();
+
+    if(action === "toggle-teacher"){
+      document.body.classList.toggle("teacher-mode");
+      return;
+    }
+
+    if(action === "refresh-quote"){
+      renderQuote();
+      return;
+    }
+
+    if(action === "roll-question"){
+      rollQuestion();
+      return;
+    }
+
+    if(action === "toggle-qedit"){
+      var ta = document.getElementById("qedit-textarea");
+      ta.classList.toggle("open");
+      if(ta.classList.contains("open")) ta.focus();
+      return;
+    }
+
+    if(action === "flip-vocab"){
+      // don't flip if a button inside was clicked (handled separately below)
+      if(e.target.closest(".vocab-btn") || e.target.closest(".remove-btn")) return;
+      if(e.target.isContentEditable) return;
+      actionEl.closest(".vocab-card").classList.toggle("flipped");
+      return;
+    }
+
+    if(action === "mark-known" || action === "mark-practice"){
+      var word = findById(s.vocabulary, actionEl.getAttribute("data-id"));
+      if(word){
+        word.status = action === "mark-known" ? "known" : "practice";
+        saveState(false);
+        var card = actionEl.closest(".vocab-card");
+        var dot = card.querySelector(".status-dot");
+        dot.className = "status-dot " + word.status;
+        setTimeout(function(){ card.classList.remove("flipped"); }, 550);
+      }
+      return;
+    }
+
+    if(action === "toggle-roadmap"){
+      var group = actionEl.getAttribute("data-group");
+      var step = findById(s.roadmap[group], actionEl.getAttribute("data-id"));
+      if(step){
+        step.done = !step.done;
+        saveState(false);
+        renderRoadmapGroup(group, group === "themen" ? "roadmap-themen" : "roadmap-fertigkeiten");
+      }
+      return;
+    }
+
+    if(action === "remove-item"){
+      var listName = actionEl.getAttribute("data-list");
+      var id = actionEl.getAttribute("data-id");
+      removeById(s[listName], id);
+      saveState(true);
+      rerenderList(listName);
+      return;
+    }
+
+    if(action === "remove-roadmap"){
+      var grp = actionEl.getAttribute("data-group");
+      removeById(s.roadmap[grp], actionEl.getAttribute("data-id"));
+      saveState(true);
+      renderRoadmapGroup(grp, grp === "themen" ? "roadmap-themen" : "roadmap-fertigkeiten");
+      return;
+    }
+
+    if(action === "add-goal"){
+      s.weeklyGoals.push({ id: uid("g"), label: "", done: false });
+      saveState(true);
+      renderGoals();
+      focusNewField('[data-list="weeklyGoals"][data-field="label"]');
+      return;
+    }
+
+    if(action === "add-vocab"){
+      s.vocabulary.push({ id: uid("v"), de: "", en: "", example: "", status: "new" });
+      saveState(true);
+      renderVocab();
+      return;
+    }
+
+    if(action === "add-homework"){
+      var today = new Date().toISOString().slice(0,10);
+      s.homework.push({ id: uid("hw"), title: "", priority: "mittel", dueDate: today, teacherComment: "", studentNotes: "", done: false });
+      saveState(true);
+      renderHomework();
+      focusNewField('[data-list="homework"][data-field="title"]');
+      return;
+    }
+
+    if(action === "add-lesson"){
+      var todayD = new Date().toISOString().slice(0,10);
+      s.lessonHistory.push({ id: uid("l"), date: todayD, topic: "", notes: "", homework: "" });
+      saveState(true);
+      renderTimeline();
+      focusNewField('[data-list="lessonHistory"][data-field="topic"]');
+      return;
+    }
+
+    if(action === "add-roadmap-step"){
+      var g = actionEl.getAttribute("data-group");
+      s.roadmap[g].push({ id: uid("r"), label: "", done: false });
+      saveState(true);
+      renderRoadmapGroup(g, g === "themen" ? "roadmap-themen" : "roadmap-fertigkeiten");
+      focusNewField('[data-list="roadmap"][data-group="' + g + '"][data-field="label"]');
+      return;
+    }
+  });
+
+  function focusNewField(selector){
+    requestAnimationFrame(function(){
+      var nodes = document.querySelectorAll(selector);
+      if(nodes.length) nodes[nodes.length-1].focus();
+    });
+  }
+
+  function rerenderList(listName){
+    if(listName === "weeklyGoals") renderGoals();
+    else if(listName === "vocabulary") renderVocab();
+    else if(listName === "homework") renderHomework();
+    else if(listName === "lessonHistory") renderTimeline();
+  }
+
+  /* =========================================================
+     EVENT DELEGATION — change (checkboxes, date, select, range)
+  ========================================================= */
+  document.addEventListener("change", function(e){
+    var el = e.target;
+    var action = el.getAttribute("data-action");
+    if(!action) return;
+    var s = getStudent();
+
+    if(action === "toggle-today"){
+      var item = findById(s.todayChecklist, el.getAttribute("data-id"));
+      if(item){ item.done = el.checked; saveState(false); renderLessonChecklist(); }
+      return;
+    }
+
+    if(action === "toggle-goal"){
+      var goal = findById(s.weeklyGoals, el.getAttribute("data-id"));
+      if(goal){ goal.done = el.checked; saveState(false); renderGoals(); }
+      return;
+    }
+
+    if(action === "toggle-homework"){
+      var task = findById(s.homework, el.getAttribute("data-id"));
+      if(task){ task.done = el.checked; saveState(false); renderHomework(); }
+      return;
+    }
+
+    if(action === "set-priority"){
+      var t2 = findById(s.homework, el.getAttribute("data-id"));
+      if(t2){ t2.priority = el.value; saveState(true); renderHomework(); }
+      return;
+    }
+
+    if(action === "set-due"){
+      var t3 = findById(s.homework, el.getAttribute("data-id"));
+      if(t3){ t3.dueDate = el.value; saveState(true); }
+      return;
+    }
+
+    if(action === "set-lesson-date"){
+      var l = findById(s.lessonHistory, el.getAttribute("data-id"));
+      if(l){ l.date = el.value; saveState(true); renderTimeline(); }
+      return;
+    }
+
+    if(action === "skill-slider"){
+      var key = el.getAttribute("data-id");
+      s.skills[key] = parseInt(el.value, 10);
+      saveState(true);
+      renderSkills();
+      return;
+    }
+  });
+
+  // live-update skill bar + number while dragging (input fires continuously)
+  document.addEventListener("input", function(e){
+    var el = e.target;
+    if(el.getAttribute("data-action") === "skill-slider"){
+      var key = el.getAttribute("data-id");
+      var bar = document.querySelector('[data-skill-bar="' + key + '"]');
+      if(bar) bar.style.width = el.value + "%";
+      var row = el.closest(".skill-row");
+      if(row){ row.querySelector(".skill-top span:last-child").textContent = el.value + "%"; }
+    }
+  });
+
+  /* =========================================================
+     EVENT DELEGATION — focusout (save contenteditable fields)
+  ========================================================= */
+  document.addEventListener("focusout", function(e){
+    var el = e.target;
+    if(!el.hasAttribute || !el.hasAttribute("contenteditable")) return;
+    var listName = el.getAttribute("data-list");
+    var field = el.getAttribute("data-field");
+    if(!listName || !field) return;
+    var s = getStudent();
+    var text = el.textContent.trim();
+
+    if(listName === "teacherNotes"){
+      s.teacherNotes[field] = text;
+      saveState(true);
+      return;
+    }
+
+    if(listName === "roadmap"){
+      var group = el.getAttribute("data-group");
+      var step = findById(s.roadmap[group], el.getAttribute("data-id"));
+      if(step){ step[field] = text; saveState(true); }
+      return;
+    }
+
+    var list = s[listName];
+    if(!list) return;
+    var item = findById(list, el.getAttribute("data-id"));
+    if(item){ item[field] = text; saveState(true); }
+  });
+
+  // save bulk-edited speaking questions when the textarea loses focus
+  document.getElementById("qedit-textarea").addEventListener("focusout", function(){
+    var lines = this.value.split("\n").map(function(l){ return l.trim(); }).filter(Boolean);
+    if(lines.length){
+      getStudent().speakingQuestions = lines;
+      saveState(true);
+    }
+  });
+
+  /* =========================================================
+     INIT
+  ========================================================= */
+  renderAll();
+  renderQuote();
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+})();
+</script>
+
+</body>
+</html>
